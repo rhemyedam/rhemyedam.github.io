@@ -4,63 +4,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Professional Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 80px auto;
-            padding: 20px;
-            color: #263b32;
-            background: #f8faf8;
-            line-height: 1.7;
-        }
-
-        h1 {
-            font-size: 42px;
-            margin-bottom: 5px;
-        }
-
-        h2 {
-            margin-top: 45px;
-            border-bottom: 1px solid #d5dfd8;
-            padding-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #668274;
-        }
-    </style>
+    <title>Portfolio | Your Name</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Your Name</h1>
-    <p class="subtitle">
-        Environmental Science | Data Analysis | Strategy
-    </p>
+<header>
+    <a href="#" class="logo">YOUR NAME.</a>
+    <nav>
+        <a href="#work">WORK</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
 
-    <p>
-        Welcome to my professional portfolio.
-        This website showcases my professional experience,
-        projects and research interests.
-    </p>
+<main>
 
-    <h2>About Me</h2>
-    <p>
-        I am interested in environmental sustainability,
-        data analysis and organizational strategy.
-    </p>
+    <section class="hero">
+        <div class="orb"></div>
+        <div class="hero-text">
+            <p class="eyebrow">PERSONAL PORTFOLIO</p>
+            <h1>Exploring Ideas<br>& Possibilities.</h1>
+            <p>
+                Environmental Science / Artificial Intelligence /
+                Strategy
+            </p>
+        </div>
+        <span class="scroll-note">SCROLL TO EXPLORE ↓</span>
+    </section>
 
-    <h2>Experience</h2>
-    <p>Global Green Growth Institute (GGGI)</p>
-    <p>AI Research Lab</p>
+    <section id="work" class="work">
+        <div class="section-heading">
+            <p class="eyebrow">SELECTED EXPERIENCE & PROJECTS</p>
+            <h2>Explore My Work</h2>
+        </div>
 
-    <h2>Projects</h2>
-    <p>Environmental Data Analysis</p>
-    <p>AI and Machine Learning Research</p>
+        <div class="tabs">
+            <button class="tab active" data-tab="environment">
+                Environmental Science
+            </button>
+            <button class="tab" data-tab="ai">AI</button>
+            <button class="tab" data-tab="internship">
+                Internship
+            </button>
+        </div>
 
-    <h2>Education</h2>
-    <p>University of Auckland</p>
+        <div class="tab-content active" id="environment">
+            <div class="work-item">
+                <span>01 / DATA ANALYSIS</span>
+                <h3>Air Quality Analysis</h3>
+                <p>Analysis of ultrafine particle data using R.</p>
+            </div>
+            <div class="work-item">
+                <span>02 / ENVIRONMENTAL MODELLING</span>
+                <h3>Climate Change Modelling</h3>
+                <p>Exploring greenhouse gas emissions and
+                temperature trends using NetLogo and R.</p>
+            </div>
+            <div class="work-item">
+                <span>03 / ECOLOGY</span>
+                <h3>Freshwater Ecology</h3>
+                <p>Freshwater invertebrate sampling and
+                ecological assessment.</p>
+            </div>
+        </div>
+
+        <div class="tab-content" id="ai">
+            <div class="work-item">
+                <span>01 / MACHINE LEARNING</span>
+                <h3>Neural Network Experiments</h3>
+                <p>ANN and CNN experiments using Python
+                and TensorFlow.</p>
+            </div>
+            <div class="work-item">
+                <span>02 / RESEARCH</span>
+                <h3>AI Research & Seminars</h3>
+                <p>Exploration of machine learning,
+                deep learning and reinforcement learning.</p>
+            </div>
+            <div class="work-item">
+                <span>03 / AI APPLICATIONS</span>
+                <h3>RAG & AI Agents</h3>
+                <p>Research into knowledge retrieval,
+                multi-agent systems and AI applications.</p>
+            </div>
+        </div>
+
+        <div class="tab-content" id="internship">
+            <div class="work-item">
+                <span>01 / STRATEGY & PERFORMANCE</span>
+                <h3>Global Green Growth Institute</h3>
+                <p>Organizational KPI consolidation,
+                performance reporting and data validation.</p>
+            </div>
+            <div class="work-item">
+                <span>02 / DATA MANAGEMENT</span>
+                <h3>CRM & Data Management</h3>
+                <p>Project data review, data consistency
+                checks and information management.</p>
+            </div>
+            <div class="work-item">
+                <span>03 / PROCESS IMPROVEMENT</span>
+                <h3>Reporting Framework</h3>
+                <p>Supporting improvements in data
+                collection and reporting processes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>Curiosity drives<br>my approach.</h2>
+        <p>
+            My background spans environmental science,
+            analytical research and organizational strategy.
+            I enjoy exploring different fields, understanding
+            complex problems and finding structured ways
+            to approach them.
+        </p>
+    </section>
+
+    <section id="contact" class="contact">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Let's Connect.</h2>
+        <a href="mailto:your-email@example.com">EMAIL ME ↗</a>
+    </section>
+
+</main>
+
+<footer>
+    <span>YOUR NAME.</span>
+    <span>© 2026</span>
+</footer>
+
+<script>
+    const tabs = document.querySelectorAll(".tab");
+    const contents = document.querySelectorAll(".tab-content");
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            const target = tab.dataset.tab;
+
+            tabs.forEach(item => item.classList.remove("active"));
+            contents.forEach(item => item.classList.remove("active"));
+
+            tab.classList.add("active");
+            document.getElementById(target).classList.add("active");
+        });
+    });
+</script>
 
 </body>
 </html>
