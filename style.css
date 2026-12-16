@@ -302,3 +302,32 @@ footer {
         padding: 85px 7%;
     }
 }
+
+/* Orb smooth motion */
+.orb {
+    transition: transform 0.4s ease-out;
+}
+
+/* scroll effect */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* decrese the movement: here */
+@media (prefers-reduced-motion: reduce) {
+    .orb,
+    .reveal {
+        transition: none;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
