@@ -124,7 +124,7 @@
     <section id="contact" class="contact">
         <p class="eyebrow">GET IN TOUCH</p>
         <h2>Let's Connect.</h2>
-        <a href="mailto:rhemyedam@google.com">EMAIL ME ↗</a>
+        <a href="mailto:rhemyedam@gmail.com">EMAIL ME ↗</a>
     </section>
 
 </main>
@@ -149,6 +149,41 @@
             document.getElementById(target).classList.add("active");
         });
     });
+    
+    // --- Orb mouse response ---
+    const hero = document.querySelector(".hero");
+    const orb = document.querySelector(".orb");
+
+    hero.addEventListener("mousemove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        // Mouse response scale 
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        // response scale
+        orb.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+    });
+
+    hero.addEventListener("mouseleave", () => {
+        orb.style.transform = "translate(0, 0)";
+    });
+
+    // --- Scroll---
+    const revealTargets = document.querySelectorAll(
+        ".work-item, .section-heading, .about > *, .contact > *"
+    );
+
+    revealTargets.forEach(el => el.classList.add("reveal"));
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target); // operation: 1
+            }
+        });
+    }, { threshold: 0.15 });
+
+    revealTargets.forEach(el => observer.observe(el));
 </script>
 
 </body>
