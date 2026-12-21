@@ -1,18 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Yedam Rhem </title>
+    <title>Portfolio | Yedam Rhem</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .view-hidden { display: none !important; }
+        section { scroll-margin-top: 80px; }
+        .hero-links a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-links a:hover { opacity: 0.6; }
+        nav a.current { text-decoration: underline; text-underline-offset: 6px; }
+    </style>
 </head>
 <body>
 
 <header>
-    <a href="#" class="logo">YEDAM RHEM.</a>
+    <a href="#home" class="logo">YEDAM RHEM.</a>
     <nav>
-        <a href="#work">WORK</a>
+        <a href="#science">SCIENCE</a>
+        <a href="#ai">AI</a>
+        <a href="#experience">EXPERIENCE</a>
         <a href="#about">ABOUT</a>
         <a href="#contact">CONTACT</a>
     </nav>
@@ -20,36 +34,46 @@
 
 <main>
 
-    <section class="hero">
+    <!-- ===== Home view: hero, about, contact ===== -->
+    <section id="home" class="hero" data-view="home">
         <div class="orb"></div>
         <div class="hero-text">
             <p class="eyebrow">PERSONAL PORTFOLIO</p>
             <h1>Exploring Ideas<br>& Possibilities.</h1>
-            <p>
-                Lab Work & Data / Artificial Intelligence /
-                Strategy
+            <p class="hero-links">
+                <a href="#science">Science</a> /
+                <a href="#ai">AI</a> /
+                <a href="#experience">Experience</a>
             </p>
         </div>
         <span class="scroll-note">SCROLL TO EXPLORE ↓</span>
     </section>
 
-    <section id="work" class="work">
+    <section id="about" class="about" data-view="home">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>Curiosity drives<br>my approach.</h2>
+        <p>
+            My background spans environmental science,
+            analytical research and organizational strategy.
+            I enjoy exploring different fields, understanding
+            complex problems and finding structured ways
+            to approach them.
+        </p>
+    </section>
+
+    <section id="contact" class="contact" data-view="home">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Let's Connect.</h2>
+        <a href="mailto:rhemyedam@gmail.com">EMAIL ME ↗</a>
+    </section>
+
+    <!-- ===== Science view ===== -->
+    <section id="science" class="work" data-view="science">
         <div class="section-heading">
-            <p class="eyebrow">SELECTED EXPERIENCE & PROJECTS</p>
-            <h2>Explore My Work</h2>
+            <p class="eyebrow">LAB WORK & DATA</p>
+            <h2>Science</h2>
         </div>
-
-        <div class="tabs">
-            <button class="tab active" data-tab="environment">
-                Lab Work & Data
-            </button>
-            <button class="tab" data-tab="ai">AI</button>
-            <button class="tab" data-tab="internship">
-                Internship
-            </button>
-        </div>
-
-        <div class="tab-content active" id="environment">
+        <div class="tab-content active">
             <div class="work-item">
                 <span>01 / END-TO-END RESEARCH</span>
                 <h3>From Sampling to Reporting</h3>
@@ -66,35 +90,47 @@
                 <p>Using R and Python to investigate research questions, identify patterns, and translate complex datasets into meaningful insights.</p>
             </div>
         </div>
+    </section>
 
-        <div class="tab-content" id="ai">
+    <!-- ===== AI view ===== -->
+    <section id="ai" class="work" data-view="ai">
+        <div class="section-heading">
+            <p class="eyebrow">SELECTED PROJECTS</p>
+            <h2>AI</h2>
+        </div>
+        <div class="tab-content active">
             <div class="work-item">
                 <span>01 / MACHINE LEARNING</span>
                 <h3>Neural Network Experiments</h3>
                 <p>ANN and CNN experiments using Python(TensorFlow).</p>
             </div>
-			       <div class="work-item">
-			    <span>02 / RESEARCH</span>
-			    <h3>AI Research & Seminars</h3>
-			    <p>Seminars on machine learning, deep learning,
-			    reinforcement learning and the math behind AI,
-			    with a side of research papers.</p>
-			    <p>My favorite rabbit hole? AI architecture:
-			    how it's designed, and where that design hits its limits.
-			    I'm still digging.</p>
-			</div>
-			<div class="work-item">
-			    <span>03 / AI APPLICATIONS</span>
-			    <h3>RAG & AI Agents</h3>
-			    <p>From reading about it to building it.
-			    During my internship, I raised my hand to work with APIs
-			    and help build a RAG-based chatbot.</p>
-			</div>
-			        </div>
+            <div class="work-item">
+                <span>02 / RESEARCH</span>
+                <h3>AI Research & Seminars</h3>
+                <p>Seminars on machine learning, deep learning,
+                reinforcement learning and the math behind AI,
+                with a side of research papers.</p>
+                <p>My favorite rabbit hole? AI architecture:
+                how it's designed, and where that design hits its limits.
+                I'm still digging.</p>
+            </div>
+            <div class="work-item">
+                <span>03 / AI APPLICATIONS</span>
+                <h3>RAG & AI Agents</h3>
+                <p>From reading about it to building it.
+                During my internship, I raised my hand to work with APIs
+                and help build a RAG-based chatbot.</p>
+            </div>
+        </div>
+    </section>
 
-
-        
-        <div class="tab-content" id="internship">
+    <!-- ===== Experience view ===== -->
+    <section id="experience" class="work" data-view="experience">
+        <div class="section-heading">
+            <p class="eyebrow">INTERNSHIP</p>
+            <h2>Experience</h2>
+        </div>
+        <div class="tab-content active">
             <div class="work-item">
                 <span>01 / STRATEGY & PERFORMANCE</span>
                 <h3>Global Green Growth Institute</h3>
@@ -116,24 +152,6 @@
         </div>
     </section>
 
-    <section id="about" class="about">
-        <p class="eyebrow">A LITTLE ABOUT ME</p>
-        <h2>Curiosity drives<br>my approach.</h2>
-        <p>
-            My background spans environmental science,
-            analytical research and organizational strategy.
-            I enjoy exploring different fields, understanding
-            complex problems and finding structured ways
-            to approach them.
-        </p>
-    </section>
-
-    <section id="contact" class="contact">
-        <p class="eyebrow">GET IN TOUCH</p>
-        <h2>Let's Connect.</h2>
-        <a href="mailto:rhemyedam@gmail.com">EMAIL ME ↗</a>
-    </section>
-
 </main>
 
 <footer>
@@ -142,31 +160,38 @@
 </footer>
 
 <script>
-    const tabs = document.querySelectorAll(".tab");
-    const contents = document.querySelectorAll(".tab-content");
+    // --- View switching ---
+    const sections = document.querySelectorAll("[data-view]");
 
-    tabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-            const target = tab.dataset.tab;
+    function showView() {
+        const id = location.hash.slice(1) || "home";
+        const target = [...sections].find(s => s.id === id) || sections[0];
+        const view = target.dataset.view;
 
-            tabs.forEach(item => item.classList.remove("active"));
-            contents.forEach(item => item.classList.remove("active"));
+        sections.forEach(s => s.classList.toggle("view-hidden", s.dataset.view !== view));
 
-            tab.classList.add("active");
-            document.getElementById(target).classList.add("active");
+        document.querySelectorAll("nav a").forEach(a => {
+            a.classList.toggle("current", a.getAttribute("href") === "#" + id);
         });
-    });
-    
+
+        if (target.id === "about" || target.id === "contact") {
+            target.scrollIntoView();
+        } else {
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
+    }
+
+    window.addEventListener("hashchange", showView);
+    showView();
+
     // --- Orb mouse response ---
     const hero = document.querySelector(".hero");
     const orb = document.querySelector(".orb");
 
     hero.addEventListener("mousemove", (e) => {
         const rect = hero.getBoundingClientRect();
-        // Mouse response scale 
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        // response scale
         orb.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
     });
 
@@ -174,7 +199,7 @@
         orb.style.transform = "translate(0, 0)";
     });
 
-    // --- Scroll---
+    // --- Scroll reveal ---
     const revealTargets = document.querySelectorAll(
         ".work-item, .section-heading, .about > *, .contact > *"
     );
@@ -185,7 +210,7 @@
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
-                observer.unobserve(entry.target); // operation: 1
+                observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.15 });
